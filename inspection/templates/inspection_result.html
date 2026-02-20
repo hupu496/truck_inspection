@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h4>Inspection Result - {{ inspection.truck_number }}</h4>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Parameter</th>
+            <th>Image</th>
+            <th>Score</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for result in results %}
+        <tr>
+            <td>{{ result.parameter.name }}</td>
+            <td>
+                <img src="{{ result.captured_image.url }}" width="100">
+            </td>
+            <td>{{ result.similarity_score }}</td>
+            <td>
+                {% if result.status == "Good" %}
+                    <span class="badge bg-success">Good</span>
+                {% else %}
+                    <span class="badge bg-danger">Bad</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{% url 'generate_report' inspection.id %}" class="btn btn-warning">
+    Generate PDF Report
+</a>
+
+{% endblock %}

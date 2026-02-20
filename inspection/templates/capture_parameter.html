@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h4>Capture: {{ parameter.name }}</h4>
+
+<video id="video" width="400" autoplay class="border"></video>
+<canvas id="canvas" style="display:none;"></canvas>
+
+<button class="btn btn-primary mt-3" onclick="captureImage()">Capture</button>
+
+<script>
+navigator.mediaDevices.getUserMedia({ video: true })
+.then(stream => {
+    document.getElementById('video').srcObject = stream;
+});
+
+function captureImage() {
+    let canvas = document.getElementById('canvas');
+    let video = document.getElementById('video');
+
+    canvas.width = 400;
+    canvas.height = 300;
+
+    canvas.getContext('2d').drawImage(video, 0, 0, 400, 300);
+    let image = canvas.toDataURL("image/png");
+
+    fetch("{% url 'upload_image' %}", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": "{{ csrf_token }}"
+        },
+        body: JSON.stringify({
+            image: image,
+            parameter_id: "{{ parameter.id }}",
+            inspection_id: "{{ inspection.id }}"
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert("Status: " + data.status + " | Score: " + data.score);
+        location.reload();
+    });
+}
+</script>
+
+{% endblock %}

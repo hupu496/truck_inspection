@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3>Inspection Dashboard</h3>
+
+<a href="{% url 'start_inspection' %}" class="btn btn-primary mb-3">
+    Start New Inspection
+</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Truck No</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Report</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for inspection in inspections %}
+        <tr>
+            <td>{{ inspection.truck_number }}</td>
+            <td>{{ inspection.created_at }}</td>
+            <td>
+                {% if inspection.overall_status == "Good" %}
+                    <span class="badge bg-success">Good</span>
+                {% else %}
+                    <span class="badge bg-danger">Attention</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if inspection.pdf_report %}
+                <a href="{{ inspection.pdf_report.url }}" target="_blank" class="btn btn-sm btn-info">View</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

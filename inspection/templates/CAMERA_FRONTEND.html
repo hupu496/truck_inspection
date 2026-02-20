@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3>Truck Inspection</h3>
+
+<input type="text" id="truck_no" placeholder="Enter Truck Number">
+
+<video id="video" autoplay></video>
+<canvas id="canvas" style="display:none;"></canvas>
+
+<button onclick="captureImage()">Capture</button>
+
+<script>
+navigator.mediaDevices.getUserMedia({ video: true })
+.then(stream => {
+    document.getElementById('video').srcObject = stream;
+});
+
+function captureImage() {
+    let canvas = document.getElementById('canvas');
+    let video = document.getElementById('video');
+
+    canvas.width = 300;
+    canvas.height = 300;
+    canvas.getContext('2d').drawImage(video, 0, 0, 300, 300);
+
+    let image = canvas.toDataURL("image/png");
+
+    fetch("/upload-image/", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            image: image,
+            parameter_id: 1,
+            inspection_id: 1
+        })
+    })
+    .then(res => res.json())
+    .then(data => alert("Status: " + data.status));
+}
+</script>
+
+{% endblock %}

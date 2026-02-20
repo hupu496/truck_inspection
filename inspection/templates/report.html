@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Arial; }
+        .page-break { page-break-after: always; }
+        table { width:100%; border-collapse: collapse; }
+        table, th, td { border:1px solid black; padding:5px; }
+    </style>
+</head>
+<body>
+
+<h2>Truck Inspection Report</h2>
+
+<p><strong>Truck No:</strong> {{ inspection.truck_number }}</p>
+<p><strong>Date:</strong> {{ inspection.created_at }}</p>
+
+<h3>Page 1: OISD Checklist</h3>
+
+<table>
+<tr>
+    <th>Parameter</th>
+    <th>Score</th>
+    <th>Status</th>
+</tr>
+{% for result in inspection.inspectionresult_set.all %}
+    {% if result.parameter.category == "OISD" %}
+<tr>
+    <td>{{ result.parameter.name }}</td>
+    <td>{{ result.similarity_score }}</td>
+    <td>{{ result.status }}</td>
+</tr>
+    {% endif %}
+{% endfor %}
+</table>
+
+<div class="page-break"></div>
+
+<h3>Page 2: Green Card Checklist</h3>
+
+<table>
+<tr>
+    <th>Parameter</th>
+    <th>Score</th>
+    <th>Status</th>
+</tr>
+{% for result in inspection.inspectionresult_set.all %}
+    {% if result.parameter.category == "GREEN" %}
+<tr>
+    <td>{{ result.parameter.name }}</td>
+    <td>{{ result.similarity_score }}</td>
+    <td>{{ result.status }}</td>
+</tr>
+    {% endif %}
+{% endfor %}
+</table>
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h4>Start Inspection</h4>
+
+<form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label>Truck Number</label>
+        <input type="text" name="truck_number" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-success">Start</button>
+</form>
+
+{% endblock %}
